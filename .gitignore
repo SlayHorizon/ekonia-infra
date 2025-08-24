@@ -1,0 +1,29 @@
+# Local development files
+.local
+
+# macOS system files
+.DS_Store
+**/.DS_Store
+
+# Editor temporary files
+*.swp
+*.swo
+*~
+*.tmp
+
+# Runtime directories (created during deployment)
+./prod
+./beta
+data/
+logs/
+
+# Environment files (may contain sensitive data)
+env/*.env
+
+# Binary files and game assets
+*.pck
+*.x86_64
+
+# System directories (absolute paths)
+/srv/
+/var/

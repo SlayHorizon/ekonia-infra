@@ -1,0 +1,20 @@
+[Unit]
+Description=Ekonia Orchestrator (Master, beta)
+After=network.target
+
+[Service]
+User=ekonia
+WorkingDirectory=/srv/ekonia
+EnvironmentFile=/srv/ekonia/env/beta.env
+ExecStart=${BIN_DIR}/ekonia_master.x86_64 --headless --config=/srv/ekonia/configs/beta/master.cfg
+Restart=always
+RestartSec=2
+Environment=GODOT_HEADLESS=1
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

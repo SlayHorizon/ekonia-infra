@@ -1,0 +1,29 @@
+# PROD WS
+ws.ekoniaonline.com {
+	# World 1 via sous-chemin
+	handle_path /world/1* {
+		reverse_proxy 127.0.0.1:8087
+	}
+	# Gateway pour tout le reste
+	handle {
+		reverse_proxy 127.0.0.1:8088
+	}
+}
+
+
+# BETA WS
+ws-beta.ekoniaonline.com {
+	handle_path /world/1* {
+		reverse_proxy 127.0.0.1:9087
+	}
+	handle {
+		reverse_proxy 127.0.0.1:9088
+	}
+}
+
+
+# Website Landing Page
+ekoniaonline.com, www.ekoniaonline.com {
+	root * /srv/http/ekonia-website
+	file_server
+}
